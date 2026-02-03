@@ -47,6 +47,7 @@ public class JwtService {
                 .setIssuedAt(now)
                 .setExpiration(expiry)
                 .signWith(getSignKey(), SignatureAlgorithm.HS256)
+                // Converts the JWT from byte form to String compact()
                 .compact();
     }
 
