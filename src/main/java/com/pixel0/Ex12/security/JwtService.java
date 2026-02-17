@@ -23,12 +23,12 @@ public class JwtService {
 
     @Value("${app.jwt.refresh-token-expiration-ms}")
     private long refreshTokenExpirationMs;
-
+    // getting the signed key
     private Key getSignKey(){
         byte[] keyBytes = Decoders.BASE64.decode(secret);
         return Keys.hmacShaKeyFor(keyBytes);
     }
-
+    // Generating the access token
     public String generateAccessToken(User user){
         return buildToken(user, accessTokenExpirationMs, Map.of("type", user.getRole().name()));
     }
