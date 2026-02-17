@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.Map;
 import java.util.function.Function;
 
-
+// adding the comments for learning github
 @Service
 public class JwtService {
     @Value("${app.jwt.secret}")
